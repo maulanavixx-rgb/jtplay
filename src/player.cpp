@@ -390,6 +390,7 @@ bool Player::Initialize(std::string& error, const std::string& fonts_dir) {
     {"input-vo-keyboard", "no", false},
     {"osd-level", "0", false},
     {"hwdec", "no", false},
+    {"volume", "50", false},
 #if defined(__ORBIS__)
     // H.264 and HEVC on the console's hardware decoder (FFmpeg's
     // h264_videodec2, hevc_videodec2). To mpv these are ordinary decoders that
