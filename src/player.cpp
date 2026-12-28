@@ -1640,6 +1640,11 @@ void Player::SetAudioDelay(double seconds) {
   SetDouble("audio-delay", seconds);
 }
 
+void Player::SetVolume(double vol) {
+  volume_ = std::clamp(vol, 0.0, 100.0);
+  SetDouble("volume", volume_);
+}
+
 void Player::SetSubtitleScale(double scale) {
   sub_scale_ = scale;
   SetDouble("sub-scale", scale);
