@@ -366,11 +366,14 @@ void App::HandleKeyWatch(Rml::Event& event, int key) {
     SeekStep(key == Rml::Input::KI_LEFT ? -1 : +1);
     ShowSeek();
     break;
-  case Rml::Input::KI_UP:    // seek five minutes on, or back
-  case Rml::Input::KI_DOWN:
-    SeekStep(key == Rml::Input::KI_DOWN ? -1 : +1, true);
-    ShowSeek();
+  case Rml::Input::KI_UP:
+  case Rml::Input::KI_DOWN: {
+    const double step = (key == Rml::Input::KI_UP) ? 1.0 : -1.0;
+    player_->SetVolume(player_->Volume() + step);
+    ShowToast("Volume: " + std::to_string((int)std::round(player_->Volume())) + "%",
+              icon::kAudio);
     break;
+  }
 
   case gamepad::kKeyShoulderLeft:  // L1: previous chapter or item
     SkipChapter(-1);
