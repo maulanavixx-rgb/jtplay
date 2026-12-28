@@ -173,6 +173,8 @@ public:
   // Seconds; positive = later.
   void SetAudioDelay(double seconds);
   double AudioDelay() const { return audio_delay_; }
+  void SetVolume(double vol);
+  double Volume() const { return volume_; }
   // 1.0 = normal.
   void SetSubtitleScale(double scale);
   double SubtitleScale() const { return sub_scale_; }
@@ -276,6 +278,7 @@ private:
   // Adjustments (main thread).
   Fit fit_ = Fit::Fit;
   double audio_delay_ = 0.0;
+  double volume_ = 100.0;
   double sub_scale_ = 1.0;
 
   mutable std::mutex tracks_mutex_;
