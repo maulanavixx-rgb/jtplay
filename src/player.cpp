@@ -388,7 +388,6 @@ bool Player::Initialize(std::string& error, const std::string& fonts_dir) {
     {"ytdl", "no", true},
     {"input-default-bindings", "no", false},
     {"input-vo-keyboard", "no", false},
-    {"hwdec", "no", false},
     {"osd-level", "0", false},
     {"hwdec", "no", false},
     {"af", "lavfi=[treble=g=-5:f=5000]", false},
