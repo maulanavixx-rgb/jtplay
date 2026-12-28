@@ -278,7 +278,7 @@ private:
   // Adjustments (main thread).
   Fit fit_ = Fit::Fit;
   double audio_delay_ = 0.0;
-  double volume_ = 100.0;
+  double volume_ = 50.0;
   double sub_scale_ = 1.0;
 
   mutable std::mutex tracks_mutex_;
